@@ -1,0 +1,31 @@
+ID: BUG-0009
+Title: Checkout з порожнім кошиком
+Severity: High
+Priority: Low (не має критичного впливу на бізнес, але важливо виправити відповідно до вимог)
+Environment: Prod – https://www.saucedemo.com/
+Browser: Chrome 139.0.7258.128 (macOS)
+
+Test user: valid (username – “standard_user”, password – “secret_sauce”)
+
+
+Preconditions:
+- користувач авторизований
+- стан додатку скинутий (меню → “Reset App State”), кошик порожній 
+- знаходишся на сторінці інвентарю: https://www.saucedemo.com/inventory.html
+
+Steps to Reproduce:
+1. Клік по іконці “Cart” у правому верхньому куті
+2. На сторінці “Your Cart” переконатися, що у списку немає жодного товару
+3. Клік по кнопці “Checkout”
+
+Expected result:
+- Користувач залишається на сторінці кошика (https://www.saucedemo.com/cart.html)
+- Показується помилка “Cart is empty”
+- Перехід на Checkout заблоковано
+
+Actual result:
+- Відбувається перехід на сторінку “Checkout” (https://www.saucedemo.com/checkout-step-one.html)
+- Відображається форма “Checkout: Your Information”
+- Помилки “Cart is empty” немає.
+
+Відео відтворення багу: Запис екрана 2025-08-20 о 00.36.37
